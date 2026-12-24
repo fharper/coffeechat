@@ -4,6 +4,9 @@ on:
       paths:
       - 'README.md'
 
+permissions:
+  pull-requests: write
+
 jobs:
     check-for-readme-commit:
         runs-on: ubuntu-latest

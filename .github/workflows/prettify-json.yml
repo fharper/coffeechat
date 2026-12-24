@@ -5,6 +5,9 @@ on:
     paths:
       - 'people.json'
 
+permissions:
+  contents: read
+
 jobs:
   prettify-json:
     runs-on: ubuntu-latest

@@ -9,6 +9,9 @@ on:
       - 'scripts/README-TEMPLATE.md'
       - 'scripts/write-readme.js'
 
+permissions:
+  contents: read
+
 jobs:
   generate-readme:
     runs-on: ubuntu-latest
