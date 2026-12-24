@@ -5,6 +5,9 @@ on:
     paths:
       - 'scripts/README-TEMPLATE.md'
 
+permissions:
+  contents: read
+
 jobs:
   markdown-check:
     runs-on: ubuntu-latest

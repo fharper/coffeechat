@@ -3,6 +3,9 @@ name: Markdown Links Validation
 
 on: [push, workflow_dispatch, pull_request]
 
+permissions:
+  contents: read
+
 jobs:
   markdown-link-check:
 

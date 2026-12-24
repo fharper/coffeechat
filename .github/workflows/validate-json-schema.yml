@@ -6,6 +6,9 @@ on:
       paths:
       - 'people.json'
 
+permissions:
+  contents: read
+
 jobs:
   validate-json-schema:
     runs-on: ubuntu-latest
