@@ -68,3 +68,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for more information. Note that having yo
 ## Acknowledgements
 
 The idea of a coffee chat resource list is coming from [Julien Lengrand-Lambert.](https://www.linkedin.com/in/julienlengrand/).
+
+<!-- test of the README comment workflow -->
