@@ -1,0 +1,41 @@
+---
+name: Comment on README Changes
+on:
+  workflow_run:
+    workflows: [Prevent README commits]
+    types: [completed]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  readme-changes-comment:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+
+      # Runs apart from Prevent README commits, which has a read-only token on PRs from forks
+      - name: Comment how to update people.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD: ${{ github.event.workflow_run.head_repository.owner.login }}:${{ github.event.workflow_run.head_branch }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          pr=$(gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f head="$HEAD" --jq '.[] | select(.head.sha == env.SHA) | .number')
+          if [[ -z "$pr" ]]; then
+            echo "No open PR for $SHA"
+            exit 0
+          fi
+
+          comments=$(gh api "repos/$GITHUB_REPOSITORY/issues/$pr/comments" --paginate --jq '.[].body')
+          if grep -q '<!-- readme-changes -->' <<< "$comments"; then
+            echo "#$pr already has the comment"
+            exit 0
+          fi
+
+          body=$(cat <<'BODY'
+          <!-- readme-changes -->
+          Do not make changes in README.md directly. Update [people.json](https://github.com/fharper/coffeechat/blob/main/people.json): more information in [CONTRIBUTING.md](https://github.com/fharper/coffeechat/blob/main/CONTRIBUTING.md).
+          BODY
+          )
+          gh api "repos/$GITHUB_REPOSITORY/issues/$pr/comments" -f body="$body" --silent

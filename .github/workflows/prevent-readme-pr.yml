@@ -5,7 +5,7 @@ on:
       - 'README.md'
 
 permissions:
-  pull-requests: write
+  contents: read
 
 jobs:
     check-for-readme-commit:
@@ -19,15 +19,3 @@ jobs:
             with:
                 script: |
                     core.setFailed('Do not make changes in README.md directly. Update people.json: more information in CONTRIBUTING.md.')
-
-          - name: Add comment for the user
-            if: always()
-            uses: actions/github-script@v7.0.1
-            with:
-              script: |
-                github.rest.issues.createComment({
-                  issue_number: context.issue.number,
-                  owner: context.repo.owner,
-                  repo: context.repo.repo,
-                  body: 'Do not make changes in README.md directly. Update [people.json](https://github.com/fharper/coffeechat/blob/main/people.json): more information in [CONTRIBUTING.md](https://github.com/fharper/coffeechat/blob/main/CONTRIBUTING.md).'
-                })
